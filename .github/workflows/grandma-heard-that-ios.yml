@@ -1,0 +1,82 @@
+# Grandma Heard That! — iOS simulator build on macOS.
+#
+# STATUS: configured but NOT yet verified. It has never been run by the team;
+# treat the first run as a shake-down. It builds for the iOS Simulator without
+# code signing. Device builds, signing, archives and App Store uploads are
+# intentionally out of scope until a team ID, certificates and artwork rights
+# are in place.
+#
+# Manual trigger only (macOS minutes are expensive), plus release tags for this
+# game alone.
+name: "Grandma Heard That! · iOS build"
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "grandma-heard-that/v*"
+
+permissions:
+  contents: read
+
+env:
+  GODOT_VERSION: "4.3-stable"
+  GAME_DIR: Games/Grandma-Heard-That
+
+jobs:
+  simulator-build:
+    name: Xcode simulator build (unsigned)
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Godot + iOS export template
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/Library/Application Support/Godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}-macos-ios-templates
+
+      - name: Install Godot and the iOS export template
+        run: |
+          if [ ! -x "$HOME/godot/Godot.app/Contents/MacOS/Godot" ]; then
+            mkdir -p "$HOME/godot" && cd "$HOME/godot"
+            curl -fsSL -o godot.zip "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_macos.universal.zip"
+            unzip -q godot.zip && rm godot.zip
+          fi
+          T="$HOME/Library/Application Support/Godot/export_templates/${GODOT_VERSION/-/.}"
+          if [ ! -f "$T/ios.zip" ]; then
+            mkdir -p "$T" && cd "$RUNNER_TEMP"
+            curl -fsSL -o templates.tpz "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
+            unzip -q templates.tpz templates/ios.zip templates/version.txt
+            mv templates/ios.zip templates/version.txt "$T/"
+          fi
+          echo "GODOT=$HOME/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
+
+      - name: Export Xcode project
+        env:
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: "$GAME_DIR/iOS/tools/export_xcode_project.sh debug"
+
+      - name: Build for iOS Simulator (no signing)
+        run: |
+          cd build/grandma-heard-that/ios
+          xcodebuild \
+            -project GrandmaHeardThat.xcodeproj \
+            -scheme GrandmaHeardThat \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination "generic/platform=iOS Simulator" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO \
+            build | tail -n 60
+
+      - name: Upload build log artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: grandma-heard-that-ios-simulator-build
+          path: ~/Library/Developer/Xcode/DerivedData/**/Build/Products/Debug-iphonesimulator/*.app
+          if-no-files-found: warn
+          retention-days: 7
