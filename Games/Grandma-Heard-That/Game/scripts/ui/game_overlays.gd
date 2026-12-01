@@ -28,7 +28,7 @@ func _init() -> void:
 	layer = 10
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	root = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = UiKit.theme()
 	add_child(root)
@@ -44,7 +44,7 @@ func hide_all() -> void:
 func _container() -> Control:
 	hide_all()
 	_current = Control.new()
-	_current.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_current.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(_current)
 	return _current
 
@@ -110,7 +110,7 @@ func show_caught(_round_number: int, blame: Dictionary, attempt: int, pb_text: S
 func show_pause() -> void:
 	hide_pause()
 	_pause = Control.new()
-	_pause.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_pause.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(_pause)
 	var vb := UiKit.modal(_pause, 620, 0.7)
 	vb.add_child(UiKit.label("PAUSED", 46, UiKit.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))

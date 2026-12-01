@@ -20,7 +20,7 @@ var _test_sound_timer: float = 0.0
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UiKit.theme()
 	var vb := UiKit.modal(self, 760, 0.9)
 	vb.add_child(UiKit.label("MICROPHONE SETUP", 40, UiKit.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))
@@ -31,7 +31,7 @@ func _ready() -> void:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(600, 28)
 	_meter = UiKit.bar(UiKit.PINK, 28)
-	_meter.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_meter.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	holder.add_child(_meter)
 	_threshold_marker = ColorRect.new()
 	_threshold_marker.color = Color.WHITE

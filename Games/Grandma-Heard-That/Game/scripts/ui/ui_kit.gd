@@ -156,10 +156,10 @@ static func toggle(text: String, value: bool, on_change: Callable) -> CheckButto
 static func modal(parent: Control, width: float = 760.0, dim: float = 0.7) -> VBoxContainer:
 	var bg := ColorRect.new()
 	bg.color = Color(0.02, 0.0, 0.04, dim)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	parent.add_child(bg)
 	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	parent.add_child(center)
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(width, 0)
@@ -172,10 +172,16 @@ static func modal(parent: Control, width: float = 760.0, dim: float = 0.7) -> VB
 	vb.add_theme_constant_override("separation", 14)
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(vb)
-	# Keep the panel within the screen height.
-	panel.resized.connect(func():
-		var max_h := parent.get_viewport_rect().size.y - 40.0
-		scroll.custom_minimum_size.y = minf(vb.get_combined_minimum_size().y, max_h - 44.0))
+	# Size the scroll area to its content, capped to the screen height. (A
+	# ScrollContainer has no height of its own, and the content's minimum size
+	# is only known once labels have a width.)
+	var fit := func():
+		if not is_instance_valid(scroll):
+			return
+		var max_h := parent.get_viewport_rect().size.y - 90.0
+		scroll.custom_minimum_size.y = minf(vb.get_combined_minimum_size().y, max_h)
+	vb.minimum_size_changed.connect(fit)
+	fit.call_deferred()
 	return vb
 
 

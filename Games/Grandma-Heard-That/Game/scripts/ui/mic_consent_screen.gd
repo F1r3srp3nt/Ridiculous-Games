@@ -7,7 +7,7 @@ signal decided(enabled: bool)
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UiKit.theme()
 	var vb := UiKit.modal(self, 780, 0.9)
 	vb.add_child(UiKit.label("GRANDMA CAN HEAR YOU.", 42, UiKit.ACCENT, HORIZONTAL_ALIGNMENT_CENTER))

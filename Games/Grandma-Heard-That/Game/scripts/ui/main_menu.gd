@@ -14,15 +14,15 @@ var _round_select: SpinBox
 
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	theme = UiKit.theme()
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.02, 0.07)
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	var art_tex: Texture2D = load(KEY_ART) if ResourceLoader.exists(KEY_ART) else null
 	var hb := HBoxContainer.new()
-	hb.set_anchors_preset(Control.PRESET_FULL_RECT)
+	hb.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	hb.add_theme_constant_override("separation", 0)
 	add_child(hb)
 	if art_tex:

@@ -39,19 +39,19 @@ var _options: StreamerHudOptions
 func _init() -> void:
 	layer = 4
 	var root := Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.theme = UiKit.theme()
 	add_child(root)
 	proximity_vignette = ColorRect.new()
-	proximity_vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	proximity_vignette.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	proximity_vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	proximity_vignette.color = Color(0.6, 0.0, 0.05, 0.0)
 	root.add_child(proximity_vignette)
 	hidden_overlay = _make_hidden_overlay()
 	root.add_child(hidden_overlay)
 	crop_guides = Control.new()
-	crop_guides.set_anchors_preset(Control.PRESET_FULL_RECT)
+	crop_guides.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	crop_guides.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root.add_child(crop_guides)
 	frame = Control.new()
@@ -105,6 +105,8 @@ func _build_objective() -> void:
 	objective_label = UiKit.label("", 22)
 	objective_label.custom_minimum_size = Vector2(300, 0)
 	inventory_label = UiKit.label("", 16, UiKit.MUTED)
+	inventory_label.custom_minimum_size = Vector2(300, 0)
+	objective_steps.autowrap_mode = TextServer.AUTOWRAP_OFF
 	vb.add_child(objective_steps)
 	vb.add_child(objective_label)
 	vb.add_child(inventory_label)
@@ -122,6 +124,7 @@ func _build_awareness() -> void:
 	awareness_eye.custom_minimum_size = Vector2(200, 70)
 	vb.add_child(awareness_eye)
 	awareness_label = UiKit.label(STATE_TEXT[0], 18, STATE_COLORS[0], HORIZONTAL_ALIGNMENT_CENTER)
+	awareness_label.autowrap_mode = TextServer.AUTOWRAP_OFF
 	vb.add_child(awareness_label)
 	awareness_bar = UiKit.bar(UiKit.PINK, 10)
 	vb.add_child(awareness_bar)
@@ -134,16 +137,19 @@ func _build_meters() -> void:
 	vb.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vb.custom_minimum_size = Vector2(230, 0)
 	vb.add_theme_constant_override("separation", 4)
-	vb.add_child(UiKit.label("YOUR NOISE", 14, UiKit.MUTED))
+	var nl := UiKit.label("YOUR NOISE", 14, UiKit.MUTED)
+	nl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	vb.add_child(nl)
 	noise_bar = UiKit.bar(UiKit.ACCENT, 12)
 	vb.add_child(noise_bar)
 	mic_status = UiKit.label("MIC: OFF", 14, UiKit.MUTED)
+	mic_status.autowrap_mode = TextServer.AUTOWRAP_OFF
 	vb.add_child(mic_status)
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(230, 14)
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	mic_bar = UiKit.bar(UiKit.PINK, 14)
-	mic_bar.set_anchors_preset(Control.PRESET_FULL_RECT)
+	mic_bar.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	holder.add_child(mic_bar)
 	mic_threshold = ColorRect.new()
 	mic_threshold.color = Color.WHITE
@@ -171,7 +177,9 @@ func _build_center() -> void:
 func _build_reaction_meter() -> void:
 	reaction_panel = VBoxContainer.new()
 	reaction_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	reaction_panel.add_child(UiKit.label("REACTION\nMETER", 16, UiKit.PINK, HORIZONTAL_ALIGNMENT_CENTER))
+	var rl := UiKit.label("REACTION\nMETER", 16, UiKit.PINK, HORIZONTAL_ALIGNMENT_CENTER)
+	rl.autowrap_mode = TextServer.AUTOWRAP_OFF
+	reaction_panel.add_child(rl)
 	reaction_bar = UiKit.bar(UiKit.DANGER, 30)
 	reaction_bar.fill_mode = ProgressBar.FILL_BOTTOM_TO_TOP
 	reaction_bar.custom_minimum_size = Vector2(46, 260)
@@ -184,7 +192,7 @@ func _build_reaction_meter() -> void:
 
 func _make_hidden_overlay() -> Control:
 	var c := Control.new()
-	c.set_anchors_preset(Control.PRESET_FULL_RECT)
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	c.visible = false
 	for side in [Control.PRESET_TOP_WIDE, Control.PRESET_BOTTOM_WIDE]:
@@ -227,6 +235,8 @@ func _layout() -> void:
 	for c in frame.get_children():
 		if not c.has_meta("anchor"):
 			continue
+		# Controls outside containers never shrink on their own.
+		c.reset_size()
 		var cs: Vector2 = c.get_combined_minimum_size()
 		match c.get_meta("anchor"):
 			"top":
@@ -288,11 +298,13 @@ func reset_round(round_text: String, title: String) -> void:
 
 func set_objective(text: String, index: int, total: int) -> void:
 	objective_label.text = text
+	_layout.call_deferred()
 	objective_steps.text = "OBJECTIVE %d/%d" % [mini(index + 1, total), total] if index < total else "ROUND CLEAR!"
 
 
 func set_inventory(items: Array) -> void:
 	inventory_label.text = "Carrying: " + ", ".join(items) if not items.is_empty() else ""
+	_layout.call_deferred()
 
 
 func set_prompt(prompt: String, touch: bool) -> void:

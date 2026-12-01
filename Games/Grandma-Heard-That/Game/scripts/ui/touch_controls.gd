@@ -23,7 +23,7 @@ var _stick_knob: Control
 func _init() -> void:
 	layer = 5
 	root = Control.new()
-	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
 	_stick_base = _circle(STICK_RADIUS, Color(1, 1, 1, 0.12))
@@ -150,7 +150,7 @@ func _add_button(text: String, action: String, offset: Vector2, radius: float, _
 	var c := _circle(radius, Color(color.r, color.g, color.b, 0.28))
 	var l := UiKit.label(text, int(radius * 0.36), Color.WHITE, HORIZONTAL_ALIGNMENT_CENTER)
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	l.set_anchors_preset(Control.PRESET_FULL_RECT)
+	l.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	c.add_child(l)
 	root.add_child(c)
 	_buttons.append({"node": c, "action": action, "offset": offset, "radius": radius, "touch": -1, "center": Vector2.ZERO, "debug": debug})
