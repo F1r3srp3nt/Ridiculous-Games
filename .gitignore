@@ -1,0 +1,28 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+# Builds
+build/
+*.ipa
+*.apk
+*.aab
+*.xcarchive
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+Games/*/Tests/results/
+
+# Grandma Heard That! artwork — usage rights not yet confirmed, so the supplied art and
+# everything derived from it stay out of this (public) repository. See
+# Games/Grandma-Heard-That/Assets/Art/README.md for how to restore it locally.
+Games/Grandma-Heard-That/Assets/Art/*.jpg
+Games/Grandma-Heard-That/Assets/Art/*.png
+Games/Grandma-Heard-That/Game/assets/art/
+Games/Grandma-Heard-That/Game/assets/icons/*.png
+Games/Grandma-Heard-That/Game/assets/icons/*.png.import
+Games/Grandma-Heard-That/Game/assets/icons/ios/
+Games/Grandma-Heard-That/iOS/AppIcon.appiconset/*.png
+Games/Grandma-Heard-That/Documentation/screenshots/01_menu.jpg

@@ -1,0 +1,64 @@
+{
+	"format": 1,
+	"notes": "Original lines written for Grandma Heard That!. Grandma 'speaks' in synthesized gibberish; these are the subtitles. Keys map to Grandma situations.",
+	"sleep_talk": [
+		"Mmm... Harold... the pudding is MINE...",
+		"Zzz... B-7... BINGO... bingo...",
+		"No more kale, doctor... no more...",
+		"Who moved my teeth... zzz...",
+		"Five more minutes, Mother..."
+	],
+	"toot": ["*toot*", "*pfrrt*... zzz", "*squeak*"],
+	"snort": ["*SNNNNRK*", "*snort* ...zzz", "*HONK-shoo*"],
+	"suspicious": [
+		"Hm? Who's there?",
+		"Was that a raccoon?",
+		"Is my hearing aid whistling again?",
+		"Mmh... somebody's up..."
+	],
+	"investigating": [
+		"Grandma's coming to check, sweetie...",
+		"If that's you, Mr. Whiskers, no tuna for a week.",
+		"I KNOW that sound.",
+		"Don't make me find my glasses."
+	],
+	"searching": [
+		"I can smell cookie crumbs...",
+		"Come out, come out, my little cabbage!",
+		"I've got all night. I'm retired.",
+		"Grandma sees everything. Eventually."
+	],
+	"chasing": [
+		"THERE you are!",
+		"Get back here, you little biscuit!",
+		"Forty years of water aerobics, kiddo!",
+		"BEDTIME! NOW!",
+		"These slippers are TURBO!"
+	],
+	"mic_rage": [
+		"Oh, you think THAT'S funny?!",
+		"Keep screaming! It makes me FASTER!",
+		"I heard THAT!",
+		"Laugh it up, cupcake!"
+	],
+	"hidden_giggle": [
+		"Was that... a giggle?",
+		"Wardrobes don't laugh, sweetie.",
+		"I hear breathing..."
+	],
+	"hidden_nothing": [
+		"Hmph. Nothing here.",
+		"Must be the pipes again."
+	],
+	"returning": [
+		"Kids these days...",
+		"Back to bed. My shows are on at six.",
+		"Probably the wind. Probably."
+	],
+	"caught": [
+		"Gotcha! Straight to bed, young one!",
+		"Grandma ALWAYS hears.",
+		"No cookies for a week!",
+		"Caught you red-handed, cupcake!"
+	]
+}

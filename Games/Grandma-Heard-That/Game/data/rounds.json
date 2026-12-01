@@ -1,0 +1,101 @@
+{
+	"format": 1,
+	"planned_rounds": 100,
+	"notes": "Authored rounds. Each step completes when the world reports a matching {event, target}. Event types: pickup <item>, enter_zone <zone>, open <prop>, close <prop>, microwave_started, microwave_stopped_hot, microwave_stopped_cold, microwave_beeped, phone_rang. Props/doors/gags configure the house for the round. See Documentation/ROUNDS.md.",
+	"rounds": [
+		{
+			"id": "cookie_heist",
+			"number": 1,
+			"title": "The Cookie Heist",
+			"intro": "Grandma baked cookies and said 'not until tomorrow'. Tomorrow is too far away.",
+			"tip": "Hold SNEAK to walk quietly. If she stirs, freeze.",
+			"props": {
+				"cookie_jar": {"has_cookie": true}
+			},
+			"doors": {"door_bedroom": "ajar", "door_bathroom": "open", "door_basement": "closed"},
+			"gags": ["snort"],
+			"steps": [
+				{"text": "Steal ONE cookie from the cookie jar", "event": "pickup", "target": "cookie", "marker": "cookie_jar"},
+				{"text": "Sneak back to your blanket fort", "event": "enter_zone", "target": "blanket_fort", "marker": "blanket_fort"}
+			]
+		},
+		{
+			"id": "fridge_raid",
+			"number": 2,
+			"title": "Fridge Raid",
+			"intro": "Chocolate milk. The fridge door seal sounds like a whoopee cushion and the compressor rattles like a tractor.",
+			"tip": "Close the fridge again — the door alarm beeps if you leave it open.",
+			"props": {
+				"cookie_jar": {"has_cookie": false},
+				"fridge": {"contents": ["milk"], "alarm_after": 8.0}
+			},
+			"doors": {"door_bedroom": "ajar", "door_bathroom": "open", "door_basement": "closed"},
+			"gags": ["snort", "sleep_talk"],
+			"steps": [
+				{"text": "Open the (very noisy) fridge", "event": "open", "target": "fridge", "marker": "fridge"},
+				{"text": "Grab the chocolate milk", "event": "pickup", "target": "milk", "marker": "fridge"},
+				{"text": "Close the fridge before the alarm beeps", "event": "close", "target": "fridge", "marker": "fridge"},
+				{"text": "Back to your blanket fort", "event": "enter_zone", "target": "blanket_fort", "marker": "blanket_fort"}
+			]
+		},
+		{
+			"id": "creaky_floor",
+			"number": 3,
+			"title": "The Floor Is Lava (Loud Lava)",
+			"intro": "Your toy robot is at the far end of the hallway. Between you and it: the creakiest floorboards in the state.",
+			"tip": "Creaky boards are much quieter when you SNEAK across them.",
+			"props": {
+				"cookie_jar": {"has_cookie": false},
+				"robot": {"present": true}
+			},
+			"doors": {"door_bedroom": "open", "door_bathroom": "closed", "door_basement": "closed"},
+			"gags": ["toot", "sleep_talk"],
+			"steps": [
+				{"text": "Cross the creaky hallway floor", "event": "enter_zone", "target": "creaky_far_side", "marker": "robot"},
+				{"text": "Grab your toy robot", "event": "pickup", "target": "robot", "marker": "robot"},
+				{"text": "Make it back to your blanket fort", "event": "enter_zone", "target": "blanket_fort", "marker": "blanket_fort"}
+			]
+		},
+		{
+			"id": "phone_retrieval",
+			"number": 4,
+			"title": "Confiscated",
+			"intro": "Grandma confiscated your phone. It's on her nightstand. Right next to her face.",
+			"tip": "Your phone is about to get a notification. Grab it before it buzzes!",
+			"props": {
+				"cookie_jar": {"has_cookie": false},
+				"phone": {"present": true, "ring_delay": 7.0}
+			},
+			"doors": {"door_bedroom": "closed", "door_bathroom": "open", "door_basement": "closed"},
+			"gags": ["toot", "sleep_talk", "snort"],
+			"steps": [
+				{"text": "Sneak into Grandma's bedroom", "event": "enter_zone", "target": "bedroom", "marker": "door_bedroom"},
+				{"text": "Take your phone from the nightstand", "event": "pickup", "target": "phone", "marker": "phone"},
+				{"text": "Escape to your blanket fort", "event": "enter_zone", "target": "blanket_fort", "marker": "blanket_fort"}
+			]
+		},
+		{
+			"id": "burrito_protocol",
+			"number": 5,
+			"title": "The Burrito Protocol",
+			"intro": "Midnight burrito. The microwave BEEPS when it finishes. Stop it in the final seconds — hot, silent, perfect.",
+			"tip": "Stop the microwave when the timer is in the green zone. Too early: still frozen. Too late: BEEP BEEP BEEP.",
+			"props": {
+				"cookie_jar": {"has_cookie": false},
+				"fridge": {"contents": ["burrito", "burrito", "burrito"], "alarm_after": 10.0},
+				"microwave": {"cook_time": 14.0, "hot_window": 4.0}
+			},
+			"doors": {"door_bedroom": "ajar", "door_bathroom": "open", "door_basement": "closed"},
+			"gags": ["toot", "sleep_talk", "snort"],
+			"steps": [
+				{"text": "Get a frozen burrito from the fridge", "event": "pickup", "target": "burrito", "marker": "fridge"},
+				{"text": "Put it in the microwave and start it", "event": "microwave_started", "target": "microwave", "marker": "microwave"},
+				{"text": "Stop the microwave BEFORE it beeps (green zone)", "event": "microwave_stopped_hot", "target": "microwave", "marker": "microwave"},
+				{"text": "Eat it in your blanket fort", "event": "enter_zone", "target": "blanket_fort", "marker": "blanket_fort"}
+			],
+			"rewind_on": [
+				{"event": "microwave_beeped", "target": "microwave", "to_step": 0, "message": "The burrito EXPLODED. Get another one!"}
+			]
+		}
+	]
+}

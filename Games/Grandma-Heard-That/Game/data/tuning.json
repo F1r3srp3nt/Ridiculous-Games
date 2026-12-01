@@ -1,0 +1,66 @@
+{
+	"format": 1,
+	"notes": "Balancing values. Loudness = awareness a sound adds at its source distance-0 for one-shots (or per second for continuous sounds) before falloff 1/(1+d/reference_distance), occlusion and Grandma's hearing multiplier. Rough guide for a sleeping round-1 Grandma: kitchen sounds reach her at ~8%, the hallway at ~17%, her bedroom at ~45%. Suspicious at 22, investigates at 48.",
+	"awareness": {
+		"suspicious_threshold": 22.0,
+		"investigate_threshold": 48.0,
+		"chase_threshold": 90.0,
+		"sleeping_hearing_factor": 0.7,
+		"suspicious_hold_time": 3.5,
+		"investigate_timeout": 25.0,
+		"sight_gain_per_sec": 70.0,
+		"settle_awareness": 8.0,
+		"mic_chase_boost": 0.35,
+		"mic_rage_decay": 0.5
+	},
+	"hearing": {
+		"reference_distance": 6.0,
+		"occlusion_factor": 0.5,
+		"voice_occlusion_factor": 0.75,
+		"other_floor_factor": 0.5
+	},
+	"difficulty": {
+		"planned_rounds": 100,
+		"curve_exponent": 1.4
+	},
+	"noise": {
+		"footstep_walk": 6.0,
+		"footstep_sneak": 1.0,
+		"footstep_sprint": 14.0,
+		"creak_walk": 55.0,
+		"creak_sneak": 8.0,
+		"creak_sprint": 90.0,
+		"door_open": 20.0,
+		"door_open_sneak": 7.0,
+		"door_close": 18.0,
+		"cookie_jar": 120.0,
+		"fridge_open": 60.0,
+		"fridge_close": 40.0,
+		"fridge_hum_per_sec": 25.0,
+		"fridge_alarm_per_sec": 160.0,
+		"microwave_start": 40.0,
+		"microwave_hum_per_sec": 20.0,
+		"microwave_beep": 600.0,
+		"phone_buzz_per_sec": 20.0,
+		"phone_ring_per_sec": 80.0,
+		"pickup": 10.0,
+		"hide": 12.0,
+		"mic_per_sec": 220.0
+	},
+	"player": {
+		"walk_speed": 3.0,
+		"sneak_speed": 1.4,
+		"sprint_speed": 4.4,
+		"flashlight_sight_bonus": 0.5
+	},
+	"grandma": {
+		"catch_distance": 1.1,
+		"vision_fov_degrees": 115.0,
+		"close_sense_distance": 1.6,
+		"sneak_visibility": 0.6,
+		"hide_check_distance": 1.4,
+		"mic_hidden_compromise": 0.35,
+		"gag_distance": 7.0,
+		"gag_cooldown": 22.0
+	}
+}
