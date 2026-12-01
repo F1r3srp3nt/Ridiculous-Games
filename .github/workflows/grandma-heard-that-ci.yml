@@ -60,8 +60,12 @@ jobs:
             python3 -m json.tool "$f" > /dev/null && echo "ok  $f"
           done
 
-      - name: iOS icons present, square and opaque
+      - name: iOS icon pipeline produces square, opaque icons
+        # The real artwork is not in this public repo (rights pending), so CI
+        # validates the pipeline with placeholder icons.
         run: |
+          sudo apt-get install -y -qq python3-pil > /dev/null
+          python3 "$GAME_DIR/iOS/tools/generate_icons.py" --placeholder-if-missing
           for s in 40 58 60 76 80 87 120 152 167 180 1024; do
             f="$GAME_DIR/Game/assets/icons/ios/icon_${s}.png"
             info="$(file "$f")"
@@ -113,7 +117,11 @@ jobs:
           fi
           echo "$HOME/godot" >> "$GITHUB_PATH"
 
+      - name: Install Pillow (icon generation)
+        run: sudo apt-get install -y -qq python3-pil > /dev/null
+
       - name: Export Xcode project
+        # Placeholder icons are generated because the artwork is not committed.
         # No signing: the placeholder team ID is only used to satisfy Godot's
         # preset validation. Real builds set the APPLE_TEAM_ID secret.
         run: "$GAME_DIR/iOS/tools/export_xcode_project.sh debug"

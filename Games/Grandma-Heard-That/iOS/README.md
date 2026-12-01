@@ -6,7 +6,7 @@ First release platform. The Godot project in `../Game` exports to an Xcode proje
 |---|---|
 | Export preset ("iOS") | `../Game/export_presets.cfg` |
 | Icon generator (supplied art → every iOS size, no edits) | `tools/generate_icons.py` |
-| Xcode asset catalogue copy (for native use) | `AppIcon.appiconset/` |
+| Xcode asset catalogue copy (for native use) | `AppIcon.appiconset/` (`Contents.json` committed; PNGs generated locally — art not in the public repo) |
 | Xcode project export (any OS) | `tools/export_xcode_project.sh` |
 | Simulator build workflow (macOS, manual, unverified) | `/.github/workflows/grandma-heard-that-ios.yml` |
 

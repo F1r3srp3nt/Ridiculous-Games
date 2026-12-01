@@ -19,6 +19,13 @@ GODOT="${GODOT:-godot}"
 MODE="${1:-debug}"
 TEAM="${APPLE_TEAM_ID:-UNSIGNED00}"
 
+# Icons are generated, not committed (artwork rights pending). Without the artwork
+# this falls back to a placeholder that is only good for validation.
+if [[ ! -f "$GAME_DIR/assets/icons/ios/icon_1024.png" ]]; then
+  echo "== Generating iOS icons"
+  python3 "$HERE/generate_icons.py" --placeholder-if-missing
+fi
+
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 cp -R "$GAME_DIR/." "$WORK/"

@@ -51,8 +51,11 @@ Tests: 97   Passed: 97   Failed: 0   (3.2s)
 - **iOS Xcode project export** via `iOS/tools/export_xcode_project.sh` on Linux with the
   official 4.3 iOS template: succeeded. Verified in the output: `NSMicrophoneUsageDescription`,
   landscape orientations, bundle ID, version 0.1.0, iOS 14.0 deployment target, all icons
-  (RGB, no alpha) in `Images.xcassets`, and the JSON data inside the `.pck`.
+  (RGB, no alpha, generated from the real artwork locally) in `Images.xcassets`, and the JSON data inside the `.pck`.
 - **Exported `.pck` boots** headlessly on Linux for 300 frames without script errors.
+- **Art-free checkout** (exactly what CI and a fresh clone see, artwork absent): all 97
+  tests pass, the game boots without errors, and the Xcode export succeeds with
+  auto-generated placeholder icons.
 - **CI workflow YAML** parses; its shell steps (sync check, JSON validation, icon checks)
   were dry-run locally.
 

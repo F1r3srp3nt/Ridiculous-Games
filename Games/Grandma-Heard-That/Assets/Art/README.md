@@ -2,9 +2,24 @@
 
 | File | What | Rights status |
 |---|---|---|
-| `grandma_key_art_source.jpg` | Supplied Grandma key art (960 × 960). Official app-icon source; also shown on the main menu. SHA-256 `f2795398b90067a1fd9c7de85670c6cc1a156e01e9102a711d973ec3ff3ecdae`. | ⚠️ **Usage rights not yet confirmed — do not publish externally.** |
+| `grandma_key_art_source.jpg` *(not committed)* | Supplied Grandma key art (960 × 960). Official app-icon source; also shown on the main menu. SHA-256 `f2795398b90067a1fd9c7de85670c6cc1a156e01e9102a711d973ec3ff3ecdae`. | ⚠️ **Usage rights not yet confirmed — do not publish externally.** |
 
-Derived files (regenerate, never hand-edit): `Game/assets/icons/ios/*`,
+## Why the art is not in git
+This repository is **public**. Committing the supplied artwork (or icons/screenshots made
+from it) would publish it before its usage rights are confirmed, so it is git-ignored.
+
+To restore it locally:
+1. Copy the supplied image to `Games/Grandma-Heard-That/Assets/Art/grandma_key_art_source.jpg`
+   (check the SHA-256 above).
+2. Run `python3 Games/Grandma-Heard-That/iOS/tools/generate_icons.py`.
+3. Copy it to `Game/assets/art/grandma_key_art.jpg` for the main-menu key art (the menu
+   simply omits it when absent).
+
+Without the art, the game runs normally and `generate_icons.py --placeholder-if-missing`
+produces plain placeholder icons that are only for validation builds and must never ship.
+Once rights are confirmed, remove the artwork lines from the root `.gitignore` and commit.
+
+Derived files (regenerate, never hand-edit; all git-ignored): `Game/assets/icons/ios/*`,
 `Game/assets/icons/app_icon_256.png`, `iOS/AppIcon.appiconset/*`,
 `Game/assets/art/grandma_key_art.jpg` (copy). Icons are plain resizes of the source —
 composition preserved, no added text, logos or other artwork.

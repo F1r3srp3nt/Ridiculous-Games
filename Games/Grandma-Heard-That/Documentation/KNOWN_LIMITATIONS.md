@@ -3,7 +3,10 @@
 ## Must resolve before any external release
 1. **Artwork rights.** The supplied Grandma key art is used as the app icon source and on
    the main menu. Usage rights are **not yet confirmed**. Do not publish (TestFlight, App
-   Store, social, press) until they are. The art also depicts a bat; in-game Grandma
+   Store, social, press) until they are. Because this GitHub repository is public, the art
+   and everything derived from it are git-ignored; a fresh clone has no icons or menu art
+   until the file is supplied locally (see `Assets/Art/README.md`). CI uses placeholder
+   icons. The art also depicts a bat; in-game Grandma
    deliberately carries a slipper and never hits anyone — keep store art and gameplay
    consistent with the non-violent design.
 2. **Icon master resolution.** The supplied image is 960 × 960; the 1024 px App Store icon

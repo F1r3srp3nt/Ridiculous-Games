@@ -50,11 +50,17 @@ Edit shared code in `Shared/`, never in `Game/shared/`.
 
 ## iOS
 
-### 1. Icons (only when the artwork changes)
+### 1. Icons
+
+The supplied artwork is not in the public repo (rights pending). Put it at
+`Games/Grandma-Heard-That/Assets/Art/grandma_key_art_source.jpg`, then:
 
 ```bash
 python3 Games/Grandma-Heard-That/iOS/tools/generate_icons.py
 ```
+
+Without the artwork, `--placeholder-if-missing` writes plain placeholder icons (validation
+only — never ship them). The export script does this automatically if no icons exist.
 
 ### 2. Export the Xcode project (works on Linux, macOS, Windows)
 
@@ -90,7 +96,7 @@ Capabilities*, choose a connected device and Run. Bundle ID:
 
 - `.github/workflows/grandma-heard-that-ci.yml` — on changes under
   `Games/Grandma-Heard-That/**` or `Shared/**`: shared-module sync check, JSON validation,
-  icon checks, headless import + all tests (JUnit artifact), then an unsigned Xcode-project
+  icon-pipeline check (placeholder icons, since the art isn't committed), headless import + all tests (JUnit artifact), then an unsigned Xcode-project
   export (artifact).
 - `.github/workflows/grandma-heard-that-ios.yml` — manual / release-tag only, macOS:
   export + `xcodebuild` for the simulator without signing. **Not yet run.** Optional secret

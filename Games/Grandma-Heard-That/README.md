@@ -9,7 +9,7 @@ straight into her ears. Get caught and it's straight to bed.
 
 A free, ad-free 3D horror-comedy stealth game built for reactions, livestreams and clips.
 
-![Main menu](Documentation/screenshots/01_menu.jpg)
+![Studio splash](Documentation/screenshots/00_splash.jpg)
 
 | | |
 |---|---|
@@ -28,7 +28,7 @@ shipping renderer on iOS is the Mobile renderer.)*
 | Microphone input or simulated noise affects gameplay | ✅ built; real-mic path tested only via a fake backend and simulation (see limitations) |
 | First five objectives playable | ✅ all five completed by automated tests |
 | Hide, fail, restart, progress | ✅ |
-| Supplied icon integrated into iOS configuration | ✅ (Xcode project export verified on Linux) |
+| Supplied icon integrated into iOS configuration | ✅ pipeline + export preset; verified with the real art locally. The art itself is **kept out of this public repo** until rights are confirmed — see [Assets/Art/README.md](Assets/Art/README.md) |
 | Local progress saved | ✅ atomic JSON save with backup |
 | Automated tests and available build validation executed | ✅ 97/97 tests; Xcode-project export; screenshots |
 | Known limitations documented | ✅ [KNOWN_LIMITATIONS.md](Documentation/KNOWN_LIMITATIONS.md) |

@@ -9,6 +9,12 @@ Rules (from the art direction brief):
 
 Usage:
     python3 Games/Grandma-Heard-That/iOS/tools/generate_icons.py
+    python3 Games/Grandma-Heard-That/iOS/tools/generate_icons.py --placeholder-if-missing
+
+The artwork is NOT in the (public) repository until its usage rights are confirmed;
+place it at Assets/Art/grandma_key_art_source.jpg locally. With
+--placeholder-if-missing and no source, a plain placeholder (flat colour, no art, no
+text) is written instead so CI can validate exports. Placeholder icons must never ship.
 
 Reads  Assets/Art/grandma_key_art_source.jpg
 Writes Game/assets/icons/ios/icon_<size>.png   (referenced by export_presets.cfg)
@@ -61,8 +67,25 @@ def render(src: Image.Image, px: int) -> Image.Image:
     return src.resize((px, px), Image.LANCZOS)
 
 
+def placeholder() -> Image.Image:
+    """Flat midnight-purple square with a single yellow disc. Not the official icon."""
+    from PIL import ImageDraw
+    img = Image.new("RGB", (1024, 1024), (10, 4, 16))
+    ImageDraw.Draw(img).ellipse((312, 312, 712, 712), fill=(255, 209, 77))
+    return img
+
+
 def main() -> int:
-    src = Image.open(SOURCE).convert("RGB")
+    if not SOURCE.exists():
+        if "--placeholder-if-missing" in sys.argv:
+            print("WARNING: artwork not present — writing PLACEHOLDER icons (validation only, never ship).")
+            src = placeholder()
+        else:
+            print(f"Artwork not found at {SOURCE}. It is intentionally not committed (rights pending); "
+                  "copy it there, or pass --placeholder-if-missing for validation builds.", file=sys.stderr)
+            return 1
+    else:
+        src = Image.open(SOURCE).convert("RGB")
     if src.width != src.height:
         print(f"Source must be square, got {src.size}", file=sys.stderr)
         return 1
@@ -77,8 +100,7 @@ def main() -> int:
     images = []
     for idiom, size, scale, px in CATALOGUE:
         name = f"icon_{px}.png"
-        if not (APPICONSET / name).exists():
-            render(src, px).save(APPICONSET / name, optimize=True)
+        render(src, px).save(APPICONSET / name, optimize=True)
         images.append({"idiom": idiom, "size": size, "scale": scale, "filename": name})
     (APPICONSET / "Contents.json").write_text(json.dumps(
         {"images": images, "info": {"version": 1, "author": "Ridiculous Interactive"}}, indent=2) + "\n")

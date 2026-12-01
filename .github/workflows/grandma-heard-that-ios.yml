@@ -55,7 +55,11 @@ jobs:
           fi
           echo "GODOT=$HOME/godot/Godot.app/Contents/MacOS/Godot" >> "$GITHUB_ENV"
 
+      - name: Install Pillow (icon generation)
+        run: python3 -m pip install --quiet --break-system-packages pillow || python3 -m pip install --quiet pillow
+
       - name: Export Xcode project
+        # Without the (uncommitted) artwork this uses placeholder icons.
         env:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: "$GAME_DIR/iOS/tools/export_xcode_project.sh debug"
