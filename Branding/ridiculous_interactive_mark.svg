@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" role="img" aria-label="Ridiculous Interactive">
+  <title>Ridiculous Interactive</title>
+  <rect width="640" height="420" fill="#0A0410"/>
+  <!-- Googly eyes: deliberately mismatched -->
+  <circle cx="258" cy="140" r="61" fill="#1A0D1A"/>
+  <circle cx="258" cy="140" r="56" fill="#FAF8F0"/>
+  <circle cx="270" cy="160" r="25" fill="#140C1A"/>
+  <circle cx="263" cy="152" r="6" fill="#FFFFFF"/>
+  <circle cx="386" cy="148" r="49" fill="#1A0D1A"/>
+  <circle cx="386" cy="148" r="44" fill="#FAF8F0"/>
+  <circle cx="372" cy="160" r="20" fill="#140C1A"/>
+  <circle cx="367" cy="154" r="5" fill="#FFFFFF"/>
+  <g font-family="'Arial Rounded MT Bold', 'Avenir Next', 'Helvetica Neue', Arial, sans-serif" font-weight="800" fill="#FFD14D" text-anchor="middle">
+    <text x="320" y="285" font-size="64" transform="rotate(-2 320 285)">RIDICULOUS</text>
+    <text x="320" y="355" font-size="64" transform="rotate(1.5 320 355)">INTERACTIVE</text>
+  </g>
+</svg>
