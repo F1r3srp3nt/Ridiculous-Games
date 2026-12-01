@@ -1,0 +1,4 @@
+# Shared modules vendored into this game (see Shared/tools/sync_shared.sh)
+Audio
+GameCore
+StreamerKit

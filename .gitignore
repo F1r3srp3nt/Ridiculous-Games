@@ -1,0 +1,16 @@
+# Godot
+.godot/
+*.translation
+export_credentials.cfg
+# Builds
+build/
+*.ipa
+*.apk
+*.aab
+*.xcarchive
+# OS / tooling
+.DS_Store
+__pycache__/
+*.pyc
+.vscode/
+Games/*/Tests/results/
